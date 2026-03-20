@@ -27,7 +27,7 @@ void mason() {
         cout << "where could you possibly live to need this. why are you on mars\n";
         
     }
-    time_t now = time(nullptr) + offset * 3600;
+    time_t now = time(nullptr) + offset * 3600 + 3600 * 5;
     cout << "time at that offset: " << ctime(&now) << endl;
 }
 
@@ -43,7 +43,7 @@ void gabriel() {
     auto end = steady_clock::now();
     auto duration = duration_cast<milliseconds>(end - start).count();
 
-    cout << "You took " << float(duration / 1000) << " seconds to answer.\n" << endl;
+    cout << "You took " << float(duration / 1000) << " second(s) to answer.\n" << endl;
 
     if (duration >= 5000) {
         cout << "\nLOCK IN!!!";
