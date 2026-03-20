@@ -3,15 +3,11 @@ Mrs. Alblas
 3/20/26
 Time N' Stuff*/
 
-
-
 #include <iostream>
 #include <ctime>
-#include <chrono>
 #include <string>
 
 using namespace std;
-using namespace std::chrono;
 
 void adam() {
     time_t now = time(nullptr);
@@ -22,30 +18,32 @@ void mason() {
     int offset;
     cout << "\nenter an offset from UTC: ";
     cin >> offset;
-    if (offset > 14 || offset < -12) {
 
+    if (offset > 14 || offset < -12) {
         cout << "where could you possibly live to need this. why are you on mars\n";
-        
     }
+
     time_t now = time(nullptr) + offset * 3600 + 3600 * 5;
     cout << "time at that offset: " << ctime(&now) << endl;
 }
 
 void gabriel() {
-    cin.ignore(); 
+    cin.ignore();
 
- cout << "\nWhat is Mrs. Alblas' last name?\n";
+    cout << "\nWhat is Mrs. Alblas' last name?\n";
 
-    auto start = steady_clock::now();
+    clock_t start = clock();
 
     string answer;
     getline(cin, answer);
-    auto end = steady_clock::now();
-    auto duration = duration_cast<milliseconds>(end - start).count();
 
-    cout << "You took " << float(duration / 1000) << " second(s) to answer.\n" << endl;
+    clock_t end = clock();
 
-    if (duration >= 5000) {
+    double duration = double(end - start) / CLOCKS_PER_SEC;
+
+    cout << "You took " << duration << " second(s) to answer.\n" << endl;
+
+    if (duration >= 5.0) {
         cout << "\nLOCK IN!!!";
     }
 }
